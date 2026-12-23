@@ -43,12 +43,12 @@ import javafx.application.Platform;
 
 public final class ProxyLoginAuthenticator extends ProxyAuthenticator {
 
-    public static final String PROXY_LOGIN_CONTEXT = "Proxy"; //$NON-NLS-1$
+    public static final String PROXY_LOGIN_CONTEXT = "Proxy";
 
     /**
      * Declare a structure to hold the most recent Proxy Login credentials.
      */
-    public LoginCredentials _proxyLoginCredentials;
+    public LoginCredentials proxyLoginCredentials;
 
     /**
      * Cache the Client Properties (System Type, Locale, etc.).
@@ -58,17 +58,17 @@ public final class ProxyLoginAuthenticator extends ProxyAuthenticator {
     /**
      * Cache a reference to the product branding information.
      */
-    public ProductBranding _productBranding;
+    public ProductBranding productBranding;
 
     public ProxyLoginAuthenticator( final ClientProperties pClientProperties,
-                                    final ProductBranding productBranding ) {
+                                    final ProductBranding pProductBranding ) {
         // Always call the superclass constructor first!
         super();
 
         clientProperties = pClientProperties;
-        _productBranding = productBranding;
+        productBranding = pProductBranding;
 
-        _proxyLoginCredentials = new LoginCredentials();
+        proxyLoginCredentials = new LoginCredentials();
     }
 
     // Force the user to log in to the active proxy if they are not already
@@ -84,18 +84,18 @@ public final class ProxyLoginAuthenticator extends ProxyAuthenticator {
         // TODO: Check whether we're already on the FX Application thread?
         Platform.runLater( () -> {
             final boolean loginCredentialsCaptured
-                    = LoginDialogUtilities.showLoginDialog( LoginType.PROXY,
-                                                            _proxyLoginCredentials,
-                                                            _productBranding.productName,
-                                                            clientProperties.locale,
-                                                            null,
-                                                            false );
+                    = LoginDialogUtilities.showLoginDialog(
+                    LoginType.PROXY, proxyLoginCredentials,
+                    productBranding.productName(),
+                    clientProperties.locale,
+                    null,
+                    false );
 
             // Convert (forward) Login Credentials to a Proxy Authenticator.
             if ( loginCredentialsCaptured ) {
                 _passwordAuthentication = new PasswordAuthentication(
-                        _proxyLoginCredentials.getUserName(),
-                        _proxyLoginCredentials.getPassword().toCharArray() );
+                        proxyLoginCredentials.getUserName(),
+                        proxyLoginCredentials.getPassword().toCharArray() );
             }
         } );
     }
