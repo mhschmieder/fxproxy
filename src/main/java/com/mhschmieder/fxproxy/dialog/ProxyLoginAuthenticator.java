@@ -85,7 +85,8 @@ public final class ProxyLoginAuthenticator extends ProxyAuthenticator {
         Platform.runLater( () -> {
             final boolean loginCredentialsCaptured
                     = LoginDialogUtilities.showLoginDialog(
-                    LoginType.PROXY, proxyLoginCredentials,
+                    LoginType.PROXY,
+                    proxyLoginCredentials,
                     productBranding.productName(),
                     clientProperties.locale,
                     null,
